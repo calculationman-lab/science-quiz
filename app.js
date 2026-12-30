@@ -4,6 +4,7 @@
   const byId=new Map(D.allQuestions.map(q=>[q.id,q])),byUnit=new Map(D.units.map(u=>[u.id,u]));
   const cleanProgress=raw=>C.cleanProgress(raw,D.allQuestions,Date.now(),D.aliases);
   const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const sourceLabel=q=>q.sourceLabel?`${q.sourceLabel} ${q.sourcePage}ページ`:`教材PDF ${q.sourcePage}ページ`;
   let storageError=false;
   function read(key){try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}}
   function write(key,value){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(value));storageError=false;}catch{storageError=true;}renderStorage();}
@@ -47,7 +48,7 @@
   function renderHome(){
     progress=cleanProgress(progress);renderSound();renderCountdown();renderUnits();renderPool();renderStorage();
     const today=progress.history.filter(h=>jstDay(h.at)===jstDay(Date.now()));$('today-status').textContent=today.length?`${today.length}回 · ${today.reduce((n,h)=>n+h.total,0)}問学習しました`:'まだ学習していません';
-    $('content-summary').textContent=`17単元 · ${D.questions.length}問 · 図の問題 ${D.questions.filter(P.hasQuestionFigure).length}問`;
+    $('content-summary').textContent=`${D.units.length}単元 · ${D.questions.length}問 · 図の問題 ${D.questions.filter(P.hasQuestionFigure).length}問`;
     $('resume-box').hidden=!session;if(session)$('resume-text').textContent=`${session.mode==='choice'?'4択':'記述'} ${session.ids.length}問の${session.index+1}問目から再開できます。`;
     for(const mode of ['choice','written']){const b=$('weekly-'+mode),n=C.weekly(progress,mode,D.questions).length;b.disabled=!n;b.innerHTML=`${mode==='choice'?'4択で復習':'記述の△・×を復習'} <span>${n}問</span>`;}
     $('history-list').replaceChildren();
@@ -67,7 +68,7 @@
   function renderFigure(q,target){target.innerHTML=P.figure(q,revealed,G);}
   function updateFigure(q){$('figure').hidden=!q.diagram||(!revealed&&!P.hasQuestionFigure(q));renderFigure(q,$('diagram'));}
   function feedback(q,grade=null){
-    revealed=true;updateFigure(q);$('feedback').hidden=false;$('feedback').innerHTML=`${grade?`<h2>${grade==='correct'?'正解です':grade==='partial'?'一部をもう一度確かめましょう':'答えを確かめましょう'}</h2>`:''}<p class="answer-label">答え</p><p><strong>${esc(q.answer)}</strong></p><p>${esc(q.explanation)}</p><p class="source">出典：教材PDF ${q.sourcePage}ページの内容をもとに作成</p>`;
+    revealed=true;updateFigure(q);$('feedback').hidden=false;$('feedback').innerHTML=`${grade?`<h2>${grade==='correct'?'正解です':grade==='partial'?'一部をもう一度確かめましょう':'答えを確かめましょう'}</h2>`:''}<p class="answer-label">答え</p><p><strong>${esc(q.answer)}</strong></p><p>${esc(q.explanation)}</p><p class="source">出典：${esc(sourceLabel(q))}の内容をもとに作成</p>`;
   }
   function renderQuestion(){
     const q=current(),answer=session.answers[session.index];revealed=!!answer;
@@ -101,7 +102,7 @@
     $('result-wrong').replaceChildren();
     if(wrong.length){const heading=document.createElement('h2');heading.textContent='答えをもう一度確かめる';$('result-wrong').append(heading);}
     else{const p=document.createElement('p');p.className='muted';p.textContent='今回の問題はすべて正解でした。';$('result-wrong').append(p);}
-    for(const id of wrong){const q=byId.get(id),a=result.answers[result.ids.indexOf(id)],detail=document.createElement('details');detail.className='review-item';detail.innerHTML=`<summary>${esc(q.prompt)}</summary>${q.diagram?G.render(q.diagram).svg:''}${a.selected?`<p>選んだ答え：${esc(a.selected)}</p>`:''}<p class="review-answer">答え：${esc(q.answer)}</p><p>${esc(q.explanation)}</p><p class="fine">教材PDF ${q.sourcePage}ページ</p>`;$('result-wrong').append(detail);}
+    for(const id of wrong){const q=byId.get(id),a=result.answers[result.ids.indexOf(id)],detail=document.createElement('details');detail.className='review-item';detail.innerHTML=`<summary>${esc(q.prompt)}</summary>${q.diagram?G.render(q.diagram).svg:''}${a.selected?`<p>選んだ答え：${esc(a.selected)}</p>`:''}<p class="review-answer">答え：${esc(q.answer)}</p><p>${esc(q.explanation)}</p><p class="fine">${esc(sourceLabel(q))}</p>`;$('result-wrong').append(detail);}
     $('review-button').hidden=!wrong.length;show('result');$('result-heading').focus({preventScroll:true});
   }
   function home(){show('home');renderHome();}

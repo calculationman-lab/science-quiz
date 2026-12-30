@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const data={
-  "version": 2,
+  "version": 3,
   "title": "理科マスター",
   "source": "理科4下期スキャン_20261004-1023.pdf",
   "units": [
@@ -122,6 +122,14 @@ const data={
       "category": "実験器具",
       "start": 131,
       "end": 138
+    },
+    {
+      "id": 18,
+      "name": "ものの運動・ふり子（冬期講習）",
+      "category": "ものの運動",
+      "start": 11,
+      "end": 13,
+      "sourceLabel": "冬期講習「ものの運動」"
     }
   ],
   "questions": [
@@ -7876,6 +7884,766 @@ const data={
       "explanation": "左右が同じ程度に振れる状態で釣り合いを判断できます。針が完全に止まるまで待つ必要はありません。",
       "diagram": null,
       "distractorReview": "左右対称の振れと片側に偏った振れの混同。"
+    },
+    {
+      "id": "sci-18-01",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "図では、支点から球のおもりの上端までが48cm、球の直径が4cmです。ふり子の長さは何cmですか。",
+      "answer": "50cm",
+      "options": [
+        "50cm",
+        "48cm",
+        "52cm",
+        "46cm"
+      ],
+      "explanation": "ふり子の長さは支点からおもりの重心までです。均一な球の重心は中心なので、48＋4÷2＝50cmです。",
+      "diagram": "pendulum-dimensions",
+      "distractorReview": "48cmは糸だけを測る誤り。52cmは直径を全て足す誤り。46cmは半径を引く誤り。",
+      "objective": "winter-pendulum-length-from-diameter"
+    },
+    {
+      "id": "sci-18-02",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "ふり子の長さとして、実験でそろえるべき距離はどれですか。",
+      "answer": "支点からおもりの重心まで",
+      "options": [
+        "支点からおもりの重心まで",
+        "支点からおもりの上端まで",
+        "おもりが動く左右の幅",
+        "支点からおもりの下端まで"
+      ],
+      "explanation": "ふり子の長さは支点からおもりの重心までの距離です。おもりの形や大きさを変えたときも、この距離をそろえて比較します。",
+      "diagram": null,
+      "distractorReview": "上端までは糸の長さとの混同。左右の幅は振れ幅との混同。下端までは重心でなくおもり全体の下端を測る誤り。",
+      "objective": "winter-pendulum-length-definition"
+    },
+    {
+      "id": "sci-18-03",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "図のCは真下、AとEは左右の端です。教材でいう「しんぷく（振幅）」に当たる幅はどれですか。",
+      "answer": "中央Cから片方の端Aまでの幅",
+      "options": [
+        "中央Cから片方の端Aまでの幅",
+        "左端Aから右端Eまでの幅",
+        "支点から中央Cまでの長さ",
+        "球のおもりの直径"
+      ],
+      "explanation": "振幅は中央の位置から片方の端までの幅です。左右の端から端までの幅を、そのまま振幅とは呼びません。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "端から端は振幅の2倍との混同。支点からCはふり子の長さ。球の直径はおもりの大きさ。",
+      "objective": "winter-pendulum-amplitude-range"
+    },
+    {
+      "id": "sci-18-04",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "ふり子のおもりが1往復するのにかかる時間を何といいますか。",
+      "answer": "周期",
+      "options": [
+        "周期",
+        "振動数",
+        "振幅",
+        "片道の時間"
+      ],
+      "explanation": "周期は同じ運動を1回繰り返すのにかかる時間です。ふり子では、片方の端から反対の端へ行き、元の端まで戻る時間です。",
+      "diagram": null,
+      "distractorReview": "振動数は1秒間の往復回数。振幅は幅。片道の時間は周期の半分。",
+      "objective": "winter-pendulum-period-name"
+    },
+    {
+      "id": "sci-18-05",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "ふり子が1秒間に往復する回数を表す言葉はどれですか。",
+      "answer": "振動数",
+      "options": [
+        "振動数",
+        "周期",
+        "振幅",
+        "1往復の道のり"
+      ],
+      "explanation": "振動数は1秒間に何回往復するかを表します。1往復の時間を表す周期とは、時間と回数の見方が逆です。",
+      "diagram": null,
+      "distractorReview": "周期は1往復の時間。振幅は片側への幅。道のりは回数でなく距離。",
+      "objective": "winter-pendulum-frequency-name"
+    },
+    {
+      "id": "sci-18-06",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "図のAから静かに放したふり子が、ちょうど1往復したことになる動きはどれですか。",
+      "answer": "A→C→E→C→A",
+      "options": [
+        "A→C→E→C→A",
+        "A→C→E",
+        "A→C",
+        "A→C→E→C"
+      ],
+      "explanation": "片方の端Aから反対の端Eへ行き、元の端Aへ戻るまでが1往復です。AからEまでの片道で数えると、回数を2倍に数えてしまいます。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "A→Eは半往復。A→Cは4分の1往復。A→E→Cは4分の3往復。",
+      "objective": "winter-pendulum-one-complete-cycle"
+    },
+    {
+      "id": "sci-18-07",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "図のAから静かに放したふり子で、おもりの速さが最も大きくなる位置はどこですか。",
+      "answer": "C",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "E"
+      ],
+      "explanation": "おもりは下がるにつれて速くなり、最も低いCで速さが最大になります。その後は上がりながら遅くなります。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "A・Eは折り返す端で一瞬止まる。Bは下がる途中でCほど速くない。",
+      "objective": "winter-pendulum-maximum-speed"
+    },
+    {
+      "id": "sci-18-08",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図のAから静かに放し、空気抵抗などを無視します。速さが0になって向きを変える位置の組はどれですか。",
+      "answer": "AとE",
+      "options": [
+        "AとE",
+        "BとD",
+        "Cだけ",
+        "AとC"
+      ],
+      "explanation": "左右の端A・Eでは、次の向きへ動き始める前に一瞬速さが0になります。Cでは向きを変えず、最も速く通過します。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "B・Dは途中で動いている。Cは最速。AとCは端と中央を混同。",
+      "objective": "winter-pendulum-turning-point-speed"
+    },
+    {
+      "id": "sci-18-09",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "ふり子が左端Aから真下Cを通り右端Eへ動く間、速さはどのように変わりますか。",
+      "answer": "A→Cで速くなり、C→Eで遅くなる",
+      "options": [
+        "A→Cで速くなり、C→Eで遅くなる",
+        "A→Cで遅くなり、C→Eで速くなる",
+        "AからEまで同じ速さで動く",
+        "AからEまでずっと速くなる"
+      ],
+      "explanation": "下がるA→Cでは速くなり、上がるC→Eでは遅くなります。周期がほぼ一定でも、途中の速さが一定という意味ではありません。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "逆の選択肢は上下移動の効果を逆に理解。同速は等時性との混同。ずっと速くなるは上りの減速を無視。",
+      "objective": "winter-pendulum-speed-change-sequence"
+    },
+    {
+      "id": "sci-18-10",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "図の右端Eでおもりが一瞬止まった瞬間に、糸を切ります。押す力を加えなければ、その直後におもりはどう動き始めますか。",
+      "answer": "真下に落ち始める",
+      "options": [
+        "真下に落ち始める",
+        "右へ飛び出す",
+        "左へ飛び出す",
+        "糸の延長方向に斜め上へ進む"
+      ],
+      "explanation": "端Eでは、その瞬間の速さは0です。糸を切ると支える力がなくなり、重力で真下に落ち始めます。真下Cで切る場合とは違います。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "左右へ飛ぶは端にも横向きの速さがあるという誤り。斜め上は糸の張る方向への飛行との混同。",
+      "objective": "winter-pendulum-cut-at-extreme"
+    },
+    {
+      "id": "sci-18-11",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "おもりが図のA側からCを通ってE側へ動いています。Cを通過した瞬間に糸を切ると、その後の動きはどれですか。",
+      "answer": "右へ進みながら、下へ曲がって落ちる",
+      "options": [
+        "右へ進みながら、下へ曲がって落ちる",
+        "その場から真下だけに落ちる",
+        "糸がついていた円の道を進み続ける",
+        "左へ進みながら落ちる"
+      ],
+      "explanation": "Cでは右向きの速さがあります。糸を切ってもその動きはすぐにはなくならず、重力で下向きにも動くため、右へ進みながら落ちます。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "真下だけは横向きの速さを無視。円運動継続は糸の力が消えることを無視。左向きは進行方向の逆。",
+      "objective": "winter-pendulum-cut-at-bottom"
+    },
+    {
+      "id": "sci-18-12",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "空気抵抗などを無視します。図でA→Eの往路にBを通るときと、E→Aの復路にDを通るときを比べると、どうなっていますか。",
+      "answer": "速さは同じで、進む向きは反対",
+      "options": [
+        "速さは同じで、進む向きは反対",
+        "速さも進む向きも同じ",
+        "Bを通るときの方が速く、向きは反対",
+        "Dを通るときの方が速く、向きは反対"
+      ],
+      "explanation": "左右対称で同じ高さのB・Dでは、速さは等しくなります。指定された往路のBでは右向き、復路のDでは左向きなので、向きは反対です。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "同じ向きは往路と復路の見落とし。Bが速い・Dが速いは同じ高さでの速さの対称性を見落とす誤り。",
+      "objective": "winter-pendulum-equal-speed-at-equal-height"
+    },
+    {
+      "id": "sci-18-13",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図のAから静かに放すと、真下Bで糸がくぎKにかかり、右側はKを支点に振れます。空気抵抗や摩擦を無視し、糸は張ったままとすると、右側ではAと比べてどの高さまで上がりますか。",
+      "answer": "Aと同じ高さ",
+      "options": [
+        "Aと同じ高さ",
+        "Aより低い高さ",
+        "Aより高い高さ",
+        "必ず元の支点Pと同じ高さ"
+      ],
+      "explanation": "くぎにかかって振れる中心が変わっても、エネルギーを失わなければ、出発したAと同じ高さまで上がります。",
+      "diagram": "pendulum-peg",
+      "distractorReview": "低いはくぎで必ずエネルギーを失うと考える誤り。高いは力を加えずエネルギーが増える誤り。支点の高さは長さと高さの混同。",
+      "objective": "winter-pendulum-peg-reached-height"
+    },
+    {
+      "id": "sci-18-14",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "同じ場所で、小さな振れ角のふり子を比べます。周期を変える要因として適切なのはどれですか。",
+      "answer": "ふり子の長さ",
+      "options": [
+        "ふり子の長さ",
+        "振れ始めに動く左右の向き",
+        "おもりの重さだけ",
+        "小さな範囲での振れ角だけ"
+      ],
+      "explanation": "同じ場所の小さな振れ角では、周期は主に支点から重心までの長さで決まります。重さや小さな振れ角の違いでは、周期はほぼ変わりません。",
+      "diagram": null,
+      "distractorReview": "左右の向きは周期を変えない。重さだけ・角度だけは等時性でよくある混同。大きな振れ角まで同じとはしていない。",
+      "objective": "winter-pendulum-period-controlling-variable"
+    },
+    {
+      "id": "sci-18-15",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "長さと小さな振れ角をそろえ、おもりの重さだけを2倍にしました。空気抵抗などを無視すると、周期はどうなりますか。",
+      "answer": "ほぼ変わらない",
+      "options": [
+        "ほぼ変わらない",
+        "約2倍になる",
+        "約半分になる",
+        "約4倍になる"
+      ],
+      "explanation": "支点から重心までの長さを同じにすれば、おもりの重さを変えても周期は変わりません。糸の長さだけをそろえるのでは不十分な場合があります。",
+      "diagram": null,
+      "distractorReview": "2倍・半分は重さと周期の比例・反比例の思い込み。4倍は重さの倍率を2乗して周期に当てはめる誤り。",
+      "objective": "winter-pendulum-mass-independence"
+    },
+    {
+      "id": "sci-18-16",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "長さとおもりをそろえ、振れ角を5度から10度へ変えました。小さな振れ角の近似では、周期はどうなりますか。",
+      "answer": "ほぼ同じになる",
+      "options": [
+        "ほぼ同じになる",
+        "必ず2倍になる",
+        "必ず半分になる",
+        "振れ角を2倍にすると必ず4倍になる"
+      ],
+      "explanation": "小さな振れ角の範囲では、周期は振れ角を変えてもほぼ同じです。大きな角度まで完全に同じという法則ではありません。",
+      "diagram": null,
+      "distractorReview": "2倍・半分・4倍は振れ角の倍率を周期へ直接当てはめる誤り。適用範囲を小さな角度に限定した。",
+      "objective": "winter-pendulum-small-angle-independence"
+    },
+    {
+      "id": "sci-18-17",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "長さ25cmのふり子は1往復に約1.0秒かかります。長さはそのままで、おもりを重くし、振れ角を10度から5度にしました。周期は約何秒ですか。",
+      "answer": "1.0秒",
+      "options": [
+        "1.0秒",
+        "0.5秒",
+        "2.0秒",
+        "4.0秒"
+      ],
+      "explanation": "重さと小さな振れ角を変えても、長さが同じなら周期はほぼ変わりません。二つの条件を変えても、周期は約1.0秒です。",
+      "diagram": null,
+      "distractorReview": "0.5秒は振れ角を半分にした効果の誤適用。2.0秒は重さの効果を想定。4.0秒は倍率を重ねた誤り。",
+      "objective": "winter-pendulum-simultaneous-mass-angle-change"
+    },
+    {
+      "id": "sci-18-18",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "同じ場所で、同じ小さな振れ角から静かに放します。ふり子の長さを2倍にすると、真下での速さはどうなりますか。",
+      "answer": "速くなる",
+      "options": [
+        "速くなる",
+        "遅くなる",
+        "変わらない",
+        "長さが2倍なら、速さも必ず2倍になる"
+      ],
+      "explanation": "同じ振れ角なら、長いふり子ほど出発点から真下まで下がる高さが大きくなり、真下での速さは大きくなります。ただし速さが長さに比例するわけではありません。周期が長くなることとも区別します。",
+      "diagram": null,
+      "distractorReview": "遅くなるは周期と速さの混同。同じは下がる高さの変化の見落とし。必ず2倍は長さと速さが比例するという誤解。",
+      "objective": "winter-pendulum-longer-pendulum-bottom-speed"
+    },
+    {
+      "id": "sci-18-19",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "図の表で、ふり子の長さだけが周期に与える影響を調べるには、どの組を比べますか。",
+      "answer": "AとB",
+      "options": [
+        "AとB",
+        "AとC",
+        "AとD",
+        "BとC"
+      ],
+      "explanation": "AとBは重さ10g・振れ角5度をそろえ、長さだけを変えています。調べたい条件以外を同じにすることが大切です。",
+      "diagram": "pendulum-conditions",
+      "distractorReview": "A・Cは重さの比較。A・Dは振れ角の比較。B・Cは長さと重さを同時に変更。",
+      "objective": "winter-pendulum-controlled-length-pair"
+    },
+    {
+      "id": "sci-18-20",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "図の表で、おもりの重さだけが周期に与える影響を調べるには、どの組を比べますか。",
+      "answer": "AとC",
+      "options": [
+        "AとC",
+        "AとB",
+        "AとD",
+        "BとD"
+      ],
+      "explanation": "AとCは長さ25cm・振れ角5度が同じで、重さだけが違います。支点からおもりの重心までの長さをそろえて比べます。",
+      "diagram": "pendulum-conditions",
+      "distractorReview": "A・Bは長さの比較。A・Dは角度の比較。B・Dは長さと角度が違い不適切。",
+      "objective": "winter-pendulum-controlled-mass-pair"
+    },
+    {
+      "id": "sci-18-21",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "図の表で、小さな振れ角の違いだけが周期に与える影響を調べるには、どの組を比べますか。",
+      "answer": "AとD",
+      "options": [
+        "AとD",
+        "AとB",
+        "AとC",
+        "CとD"
+      ],
+      "explanation": "AとDは長さ25cm・重さ10gが同じで、振れ角だけが5度と10度で違います。両方とも小さな角度の範囲で比較します。",
+      "diagram": "pendulum-conditions",
+      "distractorReview": "A・Bは長さの比較。A・Cは重さの比較。C・Dは重さと角度を同時に変更。",
+      "objective": "winter-pendulum-controlled-angle-pair"
+    },
+    {
+      "id": "sci-18-22",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "周期を正確に調べるため、1往復だけでなく10往復にかかる時間を測って10で割ります。主な理由はどれですか。",
+      "answer": "時計を押すタイミングのずれが、1往復分に与える影響を小さくするため",
+      "options": [
+        "時計を押すタイミングのずれが、1往復分に与える影響を小さくするため",
+        "測った10往復分の時間を、そのまま1往復の時間として使えるため",
+        "往復数で割れば、測定のずれを必ず0にできるため",
+        "10往復測ると、おもりの重さが周期に影響しなくなるため"
+      ],
+      "explanation": "開始・停止の操作には小さな時間のずれがあります。複数往復分をまとめて測り往復数で割ると、1往復当たりのずれを小さくできます。",
+      "diagram": null,
+      "distractorReview": "そのまま使うは往復数で割り忘れ。必ず0は誤差低減と完全除去の混同。重さの影響の有無は測る往復数で変わらない。",
+      "objective": "winter-pendulum-repeat-measurement-reason"
+    },
+    {
+      "id": "sci-18-23",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "10往復の時間を3回測ると、19.8秒・20.2秒・20.0秒でした。これらから求める1往復の平均時間は何秒ですか。",
+      "answer": "2.0秒",
+      "options": [
+        "2.0秒",
+        "20.0秒",
+        "6.0秒",
+        "0.5秒"
+      ],
+      "explanation": "3回の平均は（19.8＋20.2＋20.0）÷3＝20.0秒です。これは10往復分なので、さらに10で割ると1往復は2.0秒です。",
+      "diagram": null,
+      "distractorReview": "20.0秒は往復数で割り忘れ。6.0秒は合計を10だけで割る誤り。0.5秒は周期と振動数の混同。",
+      "objective": "winter-pendulum-mean-period-from-repeats"
+    },
+    {
+      "id": "sci-18-24",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "真下を右向きに通過した瞬間を0とし、その後、真下を通るたびに1、2…と数えました。20回目に20秒たっていました。周期は何秒ですか。",
+      "answer": "2秒",
+      "options": [
+        "2秒",
+        "1秒",
+        "4秒",
+        "20秒"
+      ],
+      "explanation": "真下は1往復の間に右向きと左向きの2回通ります。0から次の20回の通過は10往復分なので、20秒÷10＝2秒です。",
+      "diagram": null,
+      "distractorReview": "1秒は通過1回を1往復と誤認。4秒は半往復を2倍する操作を重ねる誤り。20秒は往復数を無視。",
+      "objective": "winter-pendulum-center-crossings-versus-cycles"
+    },
+    {
+      "id": "sci-18-25",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "ふり子の周期が2秒です。このふり子の振動数は1秒当たり何回ですか。",
+      "answer": "0.5回",
+      "options": [
+        "0.5回",
+        "2回",
+        "1回",
+        "4回"
+      ],
+      "explanation": "2秒で1往復するので、1秒当たりでは1÷2＝0.5回です。振動数は1秒を周期で割って求めます。",
+      "diagram": null,
+      "distractorReview": "2回は周期の数値をそのまま使う誤り。1回は1往復と1秒の混同。4回は周期を2倍する誤り。",
+      "objective": "winter-pendulum-frequency-from-period"
+    },
+    {
+      "id": "sci-18-26",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "図のふり子の周期は2.4秒です。左端Aを出発して、初めて右端Eに着くまでの時間は約何秒ですか。",
+      "answer": "1.2秒",
+      "options": [
+        "1.2秒",
+        "2.4秒",
+        "0.6秒",
+        "4.8秒"
+      ],
+      "explanation": "左端Aから右端Eまでの片道は、1往復の半分です。2.4÷2＝1.2秒で、元のAへ戻る時間とは区別します。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "2.4秒は片道と1往復の混同。0.6秒は中央までの4分の1周期。4.8秒は2往復分。",
+      "objective": "winter-pendulum-half-cycle-time"
+    },
+    {
+      "id": "sci-18-27",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "図のふり子の周期は2.4秒です。左端Aから静かに放し、初めて真下Cに来るまでの時間は約何秒ですか。",
+      "answer": "0.6秒",
+      "options": [
+        "0.6秒",
+        "1.2秒",
+        "2.4秒",
+        "0.3秒"
+      ],
+      "explanation": "端A→中央C→端E→中央C→端Aという四つの区間で1往復です。左右対称の運動では各区間の時間は等しく、2.4÷4＝0.6秒です。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "1.2秒は端から端までの時間。2.4秒は1往復分。0.3秒はさらに半分にする誤り。",
+      "objective": "winter-pendulum-quarter-cycle-time"
+    },
+    {
+      "id": "sci-18-28",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "真下Cを右向きに通過した瞬間から測ります。ちょうど1周期後、おもりはどの状態ですか。",
+      "answer": "真下Cを右向きに通過する",
+      "options": [
+        "真下Cを右向きに通過する",
+        "真下Cを左向きに通過する",
+        "必ず左端Aで止まっている",
+        "必ず右端Eで止まっている"
+      ],
+      "explanation": "1周期後は、位置だけでなく運動の向きも元に戻ります。Cを次に通るときは左向きで、それは半周期後です。",
+      "diagram": "pendulum-positions",
+      "distractorReview": "左向き通過は半周期。端A・Eは中央から4分の1または4分の3周期後との混同。",
+      "objective": "winter-pendulum-same-position-and-direction"
+    },
+    {
+      "id": "sci-18-29",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図の表をもとに、長さと周期の関係を正しく述べたものはどれですか。",
+      "answer": "長さが4倍になると、周期は約2倍になる",
+      "options": [
+        "長さが4倍になると、周期は約2倍になる",
+        "長さが2倍になると、周期も必ず2倍になる",
+        "長さが4倍になると、周期は約4倍になる",
+        "長さが長いほど、周期は短くなる"
+      ],
+      "explanation": "表では0.25m・1.0秒に対し、1.0m・2.0秒です。長さは4倍でも周期は2倍で、長さと周期は単純な比例関係ではありません。",
+      "diagram": "pendulum-period-table",
+      "distractorReview": "2倍と2倍・4倍と4倍は比例と誤認。長いほど短いは関係を逆に理解。",
+      "objective": "winter-pendulum-infer-square-root-from-table"
+    },
+    {
+      "id": "sci-18-30",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "同じ場所・同じ小さな振れ角で、ふり子の長さを9倍にしました。周期はおよそ何倍になりますか。",
+      "answer": "3倍",
+      "options": [
+        "3倍",
+        "9倍",
+        "81倍",
+        "3分の1倍"
+      ],
+      "explanation": "周期は、長さを4倍・9倍にすると2倍・3倍になります。9＝3×3なので、長さ9倍に対応する周期は約3倍です。",
+      "diagram": null,
+      "distractorReview": "9倍は長さと周期の比例。81倍は長さの倍率を2乗。3分の1は増減の逆。",
+      "objective": "winter-pendulum-forward-length-ratio"
+    },
+    {
+      "id": "sci-18-31",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "長さ25cmで周期が約1.0秒のふり子があります。同じ場所で周期を約2.0秒にするには、長さを何cmにしますか。",
+      "answer": "100cm",
+      "options": [
+        "100cm",
+        "50cm",
+        "12.5cm",
+        "200cm"
+      ],
+      "explanation": "周期を2倍にするには、長さを2×2＝4倍にします。25×4＝100cmです。振れ角は小さく、同じ場所で比べます。",
+      "diagram": null,
+      "distractorReview": "50cmは長さも2倍という比例の誤り。12.5cmは長さを短くする逆方向。200cmは必要な倍率の取り違え。",
+      "objective": "winter-pendulum-inverse-period-ratio"
+    },
+    {
+      "id": "sci-18-32",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "同じ場所で、ふり子の長さを元の4分の1にしました。小さな振れ角では、周期はおよそどうなりますか。",
+      "answer": "元の2分の1になる",
+      "options": [
+        "元の2分の1になる",
+        "元の4分の1になる",
+        "元の2倍になる",
+        "元の4倍になる"
+      ],
+      "explanation": "長さを4倍にすると周期は2倍なので、逆に長さを4分の1にすると周期は2分の1です。短くすると往復は速くなります。",
+      "diagram": null,
+      "distractorReview": "4分の1は比例の誤り。2倍・4倍は長くした場合と短くした場合を逆にする誤り。",
+      "objective": "winter-pendulum-shortening-period-ratio"
+    },
+    {
+      "id": "sci-18-33",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図の表にある長さ0.25mを、cmで表すといくつですか。",
+      "answer": "25cm",
+      "options": [
+        "25cm",
+        "2.5cm",
+        "250cm",
+        "0.25cm"
+      ],
+      "explanation": "1mは100cmです。0.25×100＝25cmなので、教材12ページの25cmのふり子と同じ長さです。",
+      "diagram": "pendulum-period-table",
+      "distractorReview": "2.5cmは10倍のみ。250cmは1000倍。0.25cmは数値を変えず単位だけ変更。",
+      "objective": "winter-pendulum-table-length-units"
+    },
+    {
+      "id": "sci-18-34",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図の実験表で、周期が1.4秒だったふり子の長さは何mですか。",
+      "answer": "0.5m",
+      "options": [
+        "0.5m",
+        "0.25m",
+        "1.0m",
+        "1.5m"
+      ],
+      "explanation": "表の周期1.4秒の列を見ると、対応する長さは0.5mです。上下の行を同じ列で対応させて読み取ります。",
+      "diagram": "pendulum-period-table",
+      "distractorReview": "0.25m・1.0mは隣の列とのずれ。1.5mは1.4という数値に近い長さを選ぶ誤り。",
+      "objective": "winter-pendulum-table-read-matching-value"
+    },
+    {
+      "id": "sci-18-35",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図で、支点Pからおもりの中心Bまでが1.0m、PからくぎKまでが0.5mです。糸がくぎにかかった右側でのふり子の長さは何mですか。",
+      "answer": "0.5m",
+      "options": [
+        "0.5m",
+        "1.0m",
+        "1.5m",
+        "2.0m"
+      ],
+      "explanation": "くぎにかかった右側では、Kがおもりの動きの中心になります。Kからおもりまでの長さは1.0−0.5＝0.5mです。",
+      "diagram": "pendulum-peg",
+      "distractorReview": "1.0mは支点の切り替わりを無視。1.5mは引くべき長さを足す誤り。2.0mは往復と長さの混同。",
+      "objective": "winter-pendulum-peg-effective-length"
+    },
+    {
+      "id": "sci-18-36",
+      "unit": 18,
+      "sourcePage": 13,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032909607.jpg",
+      "prompt": "図のくぎ付きふり子を、小さな振れ角で振らせます。長い側だけなら周期2.0秒、短い側だけなら周期1.4秒です。Aを出発して両側を通りAへ戻る1往復は、約何秒ですか。",
+      "answer": "1.7秒",
+      "options": [
+        "1.7秒",
+        "3.4秒",
+        "2.0秒",
+        "1.4秒"
+      ],
+      "explanation": "1往復のうち長い側の往復に当たる部分は2.0÷2＝1.0秒、短い側は1.4÷2＝0.7秒です。合わせて約1.7秒です。小さな振れ角の近似で考えます。",
+      "diagram": "pendulum-peg",
+      "distractorReview": "3.4秒は両方の全周期を加える誤り。2.0秒・1.4秒は片側だけの長さで全体を考える誤り。",
+      "objective": "winter-pendulum-peg-combined-period"
+    },
+    {
+      "id": "sci-18-37",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "ふり子時計が同じ回数往復するのに、正しい時計より長くかかっています。往復を少し速くするには、どう調整しますか。",
+      "answer": "ふり子の長さを少し短くする",
+      "options": [
+        "ふり子の長さを少し短くする",
+        "ふり子の長さを少し長くする",
+        "長さを変えず、おもりだけを重くする",
+        "長さを変えず、おもりだけを軽くする"
+      ],
+      "explanation": "長さを短くすると周期が短くなり、同じ回数をより短い時間で往復します。重さだけの変更では、長さが同じなら周期はほぼ変わりません。",
+      "diagram": null,
+      "distractorReview": "長くするは補正方向が逆。重くする・軽くするは重さで周期が変わるという誤解。",
+      "objective": "winter-pendulum-clock-correction"
+    },
+    {
+      "id": "sci-18-38",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "ふり子時計やメトロノームが、時間やリズムを刻むために利用している性質はどれですか。",
+      "answer": "同じ条件なら、ほぼ同じ時間で往復を繰り返すこと",
+      "options": [
+        "同じ条件なら、ほぼ同じ時間で往復を繰り返すこと",
+        "おもりが道のどこでも同じ速さで動くこと",
+        "重いおもりほど必ず速く往復すること",
+        "左右の端で最も速く動くこと"
+      ],
+      "explanation": "ほぼ一定の周期で繰り返す運動を使い、時間やリズムの目安を作れます。途中の速さが一定であることを使っているわけではありません。",
+      "diagram": null,
+      "distractorReview": "一定の速さは周期との混同。重いほど速いは重さへの誤解。端で最速は真下と端の取り違え。",
+      "objective": "winter-pendulum-rhythm-tool-principle"
+    },
+    {
+      "id": "sci-18-39",
+      "unit": 18,
+      "sourcePage": 12,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032904356.jpg",
+      "prompt": "左端から放して、同じ左端へ戻るたびに回数を数えます。10往復の時間を測る正しい数え方はどれですか。",
+      "answer": "放した瞬間を0、初めて戻ったときを1と数える",
+      "options": [
+        "放した瞬間を0、初めて戻ったときを1と数える",
+        "放した瞬間を1、初めて戻ったときを2と数える",
+        "真下を通るたびに1往復として数える",
+        "右端へ着くたびと左端へ着くたびの両方を1往復と数える"
+      ],
+      "explanation": "出発時はまだ往復していないので0です。初めて元の端へ戻って1往復、10回戻って10往復です。開始時を1にすると1回分少なく測ります。",
+      "diagram": null,
+      "distractorReview": "開始1は1回分の数え過ぎ。真下通過・両端到着は半往復を1往復とする誤り。",
+      "objective": "winter-pendulum-count-start-zero"
+    },
+    {
+      "id": "sci-18-40",
+      "unit": 18,
+      "sourcePage": 11,
+      "sourceLabel": "冬期講習「ものの運動」",
+      "sourcePhoto": "PXL_20261230_032851919.jpg",
+      "prompt": "おもりを1個から縦につないだ2個へ変え、糸の長さだけを同じにして周期を比べました。重さだけの影響を調べるために必要な修正はどれですか。",
+      "answer": "支点から全体の重心までの距離をそろえて測り直す",
+      "options": [
+        "支点から全体の重心までの距離をそろえて測り直す",
+        "糸の長さだけをそろえたまま、測定回数だけを増やす",
+        "重さと一緒に、ふり子の長さも2倍にして測る",
+        "重さと一緒に、振れ角を大きくして測る"
+      ],
+      "explanation": "縦につなぐと全体の重心が変わり、支点から重心までの距離も変わることがあります。重さだけの影響を調べるには、その距離をそろえて測り直します。",
+      "diagram": null,
+      "distractorReview": "測定回数だけ増やしても条件のずれは直らない。長さも2倍・振れ角も変更は調べたい条件以外を同時に変える誤り。",
+      "objective": "winter-pendulum-hidden-length-confound"
     }
   ],
   "legacyQuestions": [

@@ -1,6 +1,7 @@
 (function(root){
   'use strict';
   const GENERATED={
+  "pendulum-positions": {"src":"./assets/diagrams/pendulum-positions.webp","width":1774,"height":887},
   "moon:upper": {
     "src": "./assets/diagrams/moon-upper.webp",
     "width": 1774,
@@ -567,10 +568,36 @@
     else if(type==='ammeter-scale'){
       s=box(55,30,510,270,'#f6fbff')+`<path d="M120 235A190 165 0 0 1 500 235" fill="none" stroke="#a4b8c1" stroke-width="2"/>`;for(let k=0;k<=5;k++){const a=Math.PI+(k/5)*Math.PI,x=310+190*Math.cos(a),y=235+165*Math.sin(a);s+=line(x,y,310+170*Math.cos(a),235+145*Math.sin(a))+text(310+145*Math.cos(a)+(k===2?-18:0),235+118*Math.sin(a),String(k),21);}const a=Math.PI+2/5*Math.PI;s+=arrow(310,235,310+165*Math.cos(a),235+145*Math.sin(a))+text(310,283,'使用端子：500mA',20);desc='0から5までの目盛りで針は2を指す。500mA端子を使用。';
     }
+    else if(type==='pendulum-positions'){
+      const pivot=[310,40],r=215;
+      s=line(235,35,385,35,C.green,7);
+      [-26,-13,0,13,26].forEach((a,i)=>{const t=a*Math.PI/180,x=pivot[0]+r*Math.sin(t),y=pivot[1]+r*Math.cos(t);s+=line(...pivot,x,y)+circle(x,y,13,'#8da7aa',C.ink)+text(x,y+40,'ABCDE'[i],23);});
+      desc='同じふり子のおもりの五つの位置A・B・C・D・E。AとEは左右の端、Cは支点の真下、BとDはその間の左右対称の位置。各点は一本のふり子の異なる時刻の位置を表す。速さや周期の値は示していない。';
+    }
+    else if(type==='pendulum-dimensions'){
+      s=line(255,35,365,35,C.green,7)+line(310,40,310,230)+circle(310,255,25,'#9bb6b5',C.ink)+circle(310,255,3,C.ink)+text(310,304,'均一な球',18);
+      s+=line(205,40,205,230,C.blue)+line(195,40,215,40)+line(195,230,215,230)+text(155,140,'48cm',23)+line(365,230,365,280,C.blue)+line(355,230,375,230)+line(355,280,375,280)+text(422,263,'直径4cm',21)+text(310,21,'支点',18);
+      desc='支点から均一な球の上端まで48cm。球の直径は4cm。球の中心には点がある。支点から中心までの距離は未表示。寸法の模式図。';
+    }
+    else if(type==='pendulum-conditions'){
+      const rows=[['実験','長さ','重さ','振れ角'],['A','25cm','10g','5度'],['B','100cm','10g','5度'],['C','25cm','20g','5度'],['D','25cm','10g','10度']];
+      rows.forEach((row,i)=>row.forEach((v,j)=>{s+=box(30+j*140,25+i*54,140,54,i===0?'#dceee8':'#ffffff')+text(100+j*140,60+i*54,v,21);}));
+      desc='実験条件の表。長さは支点から重心まで。Aは25cm・10g・5度、Bは100cm・10g・5度、Cは25cm・20g・5度、Dは25cm・10g・10度。周期の測定結果は載せていない。';
+    }
+    else if(type==='pendulum-period-table'){
+      h=365;const rows=[['長さ（m）','周期（秒）'],['0.25','1.0'],['0.5','1.4'],['1.0','2.0'],['1.5','2.4'],['2.0','2.8']];
+      rows.forEach((row,i)=>row.forEach((v,j)=>{s+=box(80+j*230,15+i*55,230,55,i===0?'#dceee8':'white')+text(195+j*230,52+i*55,v,23);}));
+      desc='教材の実験表。長さと周期は0.25m・1.0秒、0.5m・1.4秒、1.0m・2.0秒、1.5m・2.4秒、2.0m・2.8秒。数値は教材の丸めた値。';
+    }
+    else if(type==='pendulum-peg'){
+      h=355;s=line(180,35,320,35,C.green,7)+line(250,40,164,284)+line(250,40,250,300,'#97aeb4',2)+circle(164,284,13,'#9bb6b5',C.ink)+circle(250,300,13,'#9bb6b5',C.ink)+circle(250,170,5,C.ink)+text(225,67,'P',21)+text(285,175,'K（くぎ）',18)+text(140,280,'A',23)+text(250,339,'B',23);
+      s+=line(470,40,470,300,C.blue)+line(460,40,480,40)+line(460,300,480,300)+text(520,180,'1.0m',22)+line(365,40,365,170,C.blue)+line(355,40,375,40)+line(355,170,375,170)+text(410,113,'0.5m',21);
+      desc='支点Pの真下にくぎKがあり、その下に最下点Bがある。Pからおもりの中心Bまでは1.0m、PからKまでは0.5m。左側の出発位置Aだけを示し、右側の到達位置や軌道は描いていない。';
+    }
     else throw new Error('Unknown diagram '+key);
     if(descriptionOverride!==null)desc=String(descriptionOverride).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     if(!useOriginal&&GENERATED[key]){const a=GENERATED[key];return {svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.width} ${a.height}" role="img" aria-label="${desc}"><image href="${a.src}" width="${a.width}" height="${a.height}" preserveAspectRatio="xMidYMid meet"/></svg>`,description:desc};}
     return {svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 ${h}" role="img" aria-label="${desc}" style="font-family:system-ui, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>${s}</svg>`,description:desc};
   }
-  const api={render,assets:Object.freeze(GENERATED)};if(typeof module==='object'&&module.exports)module.exports=api;else root.ScienceDiagrams=api;
+  const api={render,assets:Object.freeze(GENERATED),nativeKeys:Object.freeze(['pendulum-dimensions','pendulum-conditions','pendulum-period-table','pendulum-peg'])};if(typeof module==='object'&&module.exports)module.exports=api;else root.ScienceDiagrams=api;
 })(typeof window!=='undefined'?window:null);
